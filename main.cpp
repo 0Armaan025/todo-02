@@ -1,4 +1,5 @@
 #include "Pane.h"
+#include "Screen.h"
 #include "Tile.h"
 #include "utils.h"
 #include <SDL2/SDL.h>
@@ -48,6 +49,8 @@ int main() {
   SDL_SetHint(SDL_HINT_RENDER_SCALE_QUALITY, "1");
   font = TTF_OpenFont("font.ttf", 48);
 
+  Screen screen = Screen(1000, 550, 350, 120, renderer);
+
   smallFont = TTF_OpenFont("JetBrainsMono.ttf", 28);
   bool running = true;
   SDL_Event e;
@@ -78,14 +81,15 @@ int main() {
   headerRect.h = textH;
 
   tiles.push_back(new Tile(smallFont, "Home", 40, 30, 100, 40, renderer));
-  tiles.push_back(new Tile(smallFont, "Todo", 40, 60, 100, 40, renderer));
+  tiles.push_back(new Tile(smallFont, "Todo", 40, 80, 100, 40, renderer));
   Pane pane = Pane(tiles, renderer);
   while (running) {
     while (SDL_PollEvent(&e)) {
       if (e.type == SDL_QUIT) {
         running = false;
       }
-      pane.update(e);
+      pane.update(e, screen);
+      screen.update(e);
 
       if (e.type == SDL_WINDOWEVENT &&
           e.window.event == SDL_WINDOWEVENT_RESIZED) {
@@ -111,6 +115,7 @@ int main() {
     currencyRect.h = textH;
 
     pane.render();
+    screen.render();
     SDL_RenderCopy(renderer, currencyTexture, nullptr, &currencyRect);
     SDL_RenderPresent(renderer);
     SDL_Delay(16);

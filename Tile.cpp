@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 
+#include "Screen.h"
 #include "Tile.h"
 #include "utils.h"
 
@@ -23,6 +24,9 @@ Tile::Tile(TTF_Font *myFont, string myText, int x, int y, int w, int h,
 
   tileRect.w = textW;
   tileRect.h = textH;
+
+  arrowCursor = SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_ARROW);
+  handCursor = SDL_CreateSystemCursor(SDL_SYSTEM_CURSOR_HAND);
 }
 
 Tile::~Tile() {
@@ -31,15 +35,34 @@ Tile::~Tile() {
   textTexture = nullptr;
 }
 
-void Tile::update(const SDL_Event &e) {
-  if (e.type == SDL_MOUSEBUTTONDOWN) {
-    int mx = e.button.x;
-    int my = e.button.y;
+void Tile::update(const SDL_Event &e, Screen &screen) {
 
-    if (mx >= tileRect.x && mx <= tileRect.x + tileRect.w && my >= tileRect.y &&
-        my <= tileRect.y + tileRect.h) {
-      cout << "Tile clicked 💥" << endl;
+  int mouseX, mouseY;
+
+  SDL_GetMouseState(&mouseX, &mouseY);
+
+  bool nowHovering = mouseX >= tileRect.x &&
+                     mouseX <= tileRect.x + tileRect.w &&
+                     mouseY >= tileRect.y && mouseY <= tileRect.y + tileRect.h;
+
+  if (nowHovering && !isHovering) {
+    SDL_SetCursor(handCursor);
+
+    isHovering = true;
+  }
+
+  else if (!nowHovering && isHovering) {
+    SDL_SetCursor(arrowCursor);
+    isHovering = false;
+  }
+  if (e.type == SDL_MOUSEBUTTONDOWN && nowHovering) {
+
+    if (text == "Todo") {
+      screen.home = false;
+    } else {
+      screen.home = true;
     }
+    cout << "Tile clicked 💥" << endl;
   }
 }
 

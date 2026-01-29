@@ -1,6 +1,8 @@
 #include "Pane.h"
 #include "Tile.h"
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_mouse.h>
+#include "Screen.h"
 #include <iostream>
 #include <vector>
 using namespace std;
@@ -12,6 +14,8 @@ Pane::Pane(vector<Tile *> myTiles, SDL_Renderer *myRenderer) {
   renderer = myRenderer;
 
   cout << "Pane constructor initalized" << endl;
+  defaultCursor = SDL_GetDefaultCursor();
+  SDL_SetCursor(defaultCursor);
 }
 
 Pane::~Pane() {
@@ -22,7 +26,8 @@ Pane::~Pane() {
   }
 }
 
-void Pane::update(const SDL_Event &e) {
+void Pane::update(const SDL_Event &e, Screen& screen) {
+
   if (e.type == SDL_MOUSEBUTTONDOWN) {
     int mx = e.button.x;
     int my = e.button.y;
@@ -34,7 +39,7 @@ void Pane::update(const SDL_Event &e) {
   }
 
   for (auto *item : tiles) {
-    item->update(e);
+    item->update(e, screen);
   }
 }
 

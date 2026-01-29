@@ -1,4 +1,5 @@
 #pragma once
+#include "Screen.h"
 #include "Tile.h"
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
@@ -18,6 +19,9 @@ public:
 
   ~Pane(); // destruct
 
+  SDL_Cursor *handCursor = nullptr;
+  SDL_Cursor *arrowCursor = nullptr;
+  SDL_Cursor *defaultCursor = nullptr;
   void render();
-  void update(const SDL_Event &e);
+  void update(const SDL_Event &e, Screen &screen);
 };
