@@ -5,6 +5,8 @@ InputField::InputField(int x, int y, int w, int h) { box = {x, y, w, h}; }
 
 InputField::InputField() {}
 
+std::string InputField::getValue() { return value; }
+
 void InputField::handleEvent(const SDL_Event &e, Text &textRenderer) {
   if (e.type == SDL_MOUSEBUTTONDOWN) {
     int mx = e.button.x;

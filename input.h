@@ -13,6 +13,7 @@ public:
 
   void handleEvent(const SDL_Event &e, Text &textRenderer);
   void render(SDL_Renderer *renderer, Text &textRenderer);
+  std::string getValue();
 
 private:
   SDL_Rect box;
