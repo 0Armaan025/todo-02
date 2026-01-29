@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Text.h"
+#include "input.h"
 #include <SDL2/SDL.h>
 #include <iostream>
 #include <string>
@@ -17,6 +19,7 @@ public:
 
   SDL_Rect screenRect;
 
-  void update(const SDL_Event &e);
-  void render();
+  InputField inputField;
+  void update(const SDL_Event &e, Text &text);
+  void render(Text &text);
 };

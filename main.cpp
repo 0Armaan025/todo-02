@@ -67,7 +67,7 @@ int main() {
   // MAIN HEADER RECT
 
   SDL_Rect headerRect = {WIDTH / 2 - 300, 30, 600, 80};
-  SDL_Rect currencyRect = {WIDTH - 150, 10, 150, 40};
+  SDL_Rect currencyRect = {WIDTH - 150, 30, 150, 40};
 
   // RECTS --------------------------------------------------
 
@@ -82,14 +82,16 @@ int main() {
 
   tiles.push_back(new Tile(smallFont, "Home", 40, 30, 100, 40, renderer));
   tiles.push_back(new Tile(smallFont, "Todo", 40, 80, 100, 40, renderer));
+  Text text = Text(renderer);
   Pane pane = Pane(tiles, renderer);
   while (running) {
     while (SDL_PollEvent(&e)) {
       if (e.type == SDL_QUIT) {
         running = false;
       }
+
+      screen.update(e, text);
       pane.update(e, screen);
-      screen.update(e);
 
       if (e.type == SDL_WINDOWEVENT &&
           e.window.event == SDL_WINDOWEVENT_RESIZED) {
@@ -115,7 +117,8 @@ int main() {
     currencyRect.h = textH;
 
     pane.render();
-    screen.render();
+
+    screen.render(text);
     SDL_RenderCopy(renderer, currencyTexture, nullptr, &currencyRect);
     SDL_RenderPresent(renderer);
     SDL_Delay(16);
